@@ -1,19 +1,14 @@
 {
   "persons": [
     {
-      "name": "Arto Hellas",
-      "number": "040-123459",
-      "id": "1"
+      "name": "Messi",
+      "number": "123123",
+      "id": "s4AcJHWAEvM"
     },
     {
-      "name": "Ada Lovelace",
-      "number": "39-44-5323523",
-      "id": "2"
-    },
-    {
-      "name": "Dan Abramov",
-      "number": "12-43-234345",
-      "id": "3"
+      "name": "Clive",
+      "number": "56893402",
+      "id": "I6QYwBUGsK8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
