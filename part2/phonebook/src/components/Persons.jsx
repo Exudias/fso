@@ -1,8 +1,8 @@
 import Person from "./Person";
 
-const Persons = ({ personsToShow }) => (
+const Persons = ({ personsToShow, deletePersonFactory }) => (
   personsToShow.map(person => 
-    <Person key={person.name} person={person} />
+    <Person key={person.name} person={person} deletePerson={deletePersonFactory(person.id)} />
   )
 );
 

@@ -1,3 +1,3 @@
-const Person = ({ person }) => <p>{person.name} {person.tel}</p>
+const Person = ({ person, deletePerson }) => <p>{person.name} {person.number} <button onClick={deletePerson}>delete</button></p>
 
 export default Person;

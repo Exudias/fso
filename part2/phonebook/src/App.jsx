@@ -1,4 +1,4 @@
-import axios from 'axios';
+import personsService from "./services/persons";
 import { useState, useEffect } from 'react';
 import Filter from './components/Filter';
 import PersonForm from './components/PersonForm';
@@ -6,11 +6,11 @@ import Persons from './components/Persons';
 
 const App = () => {
   useEffect(() => {
-    axios
-      .get("http://localhost:3001/persons")
-      .then(response => {
-        setPersons(response.data);
-      })
+    personsService
+      .getAll()
+      .then(fetchedPersons => {
+        setPersons(fetchedPersons);
+      });
   }, []);
 
   const [persons, setPersons] = useState([]);
@@ -35,16 +35,48 @@ const App = () => {
     
     const newPerson = {
       name: newName,
-      tel: newTelephone
+      number: newTelephone
     };
     
-    if (persons.find(person => person.name === newPerson.name)) {
-      alert(`${newPerson.name} is already added to phonebook`);
+    const matchingPerson = persons.find(person => person.name === newPerson.name);
+    if (matchingPerson) {
+      if (matchingPerson.number === newPerson.number) {
+        alert(`${newPerson.name} is already added to phonebook`);
+        return;
+      }
+      
+      if (confirm(`${newPerson.name} is already added to phonebook, replace the old number with a new one?`)) {
+        personsService
+          .update(matchingPerson.id, newPerson)
+          .then(updatedPerson => {
+            setNewName('');
+            setNewTelephone('');
+            setPersons(persons.map(person => person.id !== matchingPerson.id ? person : updatedPerson));
+          });
+      }
+
       return;
     }
     
-    setNewName('');
-    setPersons(persons.concat(newPerson));
+    personsService
+      .create(newPerson)
+      .then(createdPerson => {
+        setNewName('');
+        setNewTelephone('');
+        setPersons(persons.concat(createdPerson));
+      });
+  }
+
+  const deletePersonFactory = (id) => {
+    return () => {
+      if (confirm(`Delete ${persons.find(p => p.id === id).name}?`)) {
+        personsService
+          .deletePerson(id)
+          .then(deletedPerson => {
+            setPersons(persons.filter(person => person.id !== deletedPerson.id))
+          });
+      }
+    };
   }
 
   const personsToShow = searchString === '' ? persons : persons.filter(person => person.name.toLowerCase().includes(searchString.toLowerCase()));
@@ -56,7 +88,7 @@ const App = () => {
       <h3>add a new</h3>
       <PersonForm handleFormSubmit={handleFormSubmit} newName={newName} handleNameChange={handleNameChange} newTelephone={newTelephone} handleTelephoneChange={handleTelephoneChange} />
       <h3>Numbers</h3>
-      <Persons personsToShow={personsToShow} />
+      <Persons personsToShow={personsToShow} deletePersonFactory={deletePersonFactory} />
     </div>
   );
 };
