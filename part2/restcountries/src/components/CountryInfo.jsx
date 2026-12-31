@@ -21,10 +21,15 @@ const CountryInfo = ({ country }) => {
         {Object.values(country.languages).map(lang => <li key={lang}>{lang}</li>)}
       </ul>
       <img src={country.flags.png} alt={country.flags.alt} />
-      <h2>Weather in {country.capital[0]}</h2>
-      <p>Temperature [TEMP HERE]</p>
-      <img src={`https://openweathermap.org/payload/api/media/file/10d%402x.png`} />
-      <p>Wind [WIND HERE]</p>
+      {weatherData !== null ? (
+        <>
+          <h2>Weather in {country.capital[0]}</h2>
+          <p>Temperature {weatherData.main.temp} Celsius</p>
+          <img src={`https://openweathermap.org/payload/api/media/file/${weatherData.weather[0].icon}.png`} alt={weatherData.weather[0].main} />
+          <p>Wind {weatherData.wind.speed} m/s</p>
+        </>
+      )
+      : null}
     </div>
   );
 }

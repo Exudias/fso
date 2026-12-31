@@ -9,7 +9,7 @@ const getAll = () =>
 
 const getWeatherData = (capital) =>
   axios
-    .get(`https://api.openweathermap.org/data/2.5/weather?q=${capital}&appid=${weather_api_key}`)
+    .get(`https://api.openweathermap.org/data/2.5/weather?q=${capital}&units=metric&appid=${weather_api_key}`)
     .then(response => response.data);
 
 export default { getAll, getWeatherData };
