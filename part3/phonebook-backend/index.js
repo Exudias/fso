@@ -38,7 +38,7 @@ let persons = [
 ]
 
 const generateId = () => {
-  return Math.floor(Math.random() * 1000000000)
+  return Math.floor(Math.random() * 1000000000).toString()
 }
 
 app.get("/info", (req, res) => {
@@ -65,19 +65,21 @@ app.get("/api/persons/:id", (req, res) => {
 });
 
 app.post("/api/persons", (req, res) => {
-  let body = req.body
+  let newPerson = req.body
 
-  if (body.name === undefined || body.number === undefined) {
+  if (newPerson.name === undefined || newPerson.number === undefined) {
     return res.status(400).json({ error: 'name and number must be present' })
   }
 
-  if (persons.find(p => p.name === body.name)) {
+  if (persons.find(p => p.name === newPerson.name)) {
     return res.status(400).json({ error: 'name must be unique' })
   }
 
-  body = {...body, id: generateId()}
+  newPerson = {...newPerson, id: generateId()}
 
-  res.json(body)
+  persons = persons.concat(newPerson)
+
+  res.json(newPerson)
 })
 
 app.delete("/api/persons/:id", (req, res) => {
