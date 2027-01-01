@@ -91,10 +91,10 @@ const App = () => {
       if (confirm(`Delete ${matchedPerson.name}?`)) {
         personsService
           .deletePerson(id)
-          .then(deletedPerson => {
-            setPersons(persons.filter(person => person.id !== deletedPerson.id))
+          .then(_ => {
+            setPersons(persons.filter(person => person.id !== matchedPerson.id))
             setNotificationIsError(false);
-            setNotification(`Deleted ${deletedPerson.name}`);
+            setNotification(`Deleted ${matchedPerson.name}`);
             setTimeout(() => setNotification(null), 5000);
           })
           .catch(_ => {

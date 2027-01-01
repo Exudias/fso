@@ -1,24 +1,25 @@
 import axios from 'axios';
 
+const baseUrl = '/api/persons';
+
 const getAll = () => 
   axios
-    .get("http://localhost:3001/persons")
+    .get(baseUrl)
     .then(response => response.data);
 
 const create = (newPerson) =>
   axios
-    .post("http://localhost:3001/persons", newPerson)
+    .post(baseUrl, newPerson)
     .then(response => response.data);
 
 const update = (id, updatePerson) =>
   axios
-    .put(`http://localhost:3001/persons/${id}`, updatePerson)
+    .put(`${baseUrl}/${id}`, updatePerson)
     .then(response => response.data);
 
 const deletePerson = (id) =>
   axios
-    .delete(`http://localhost:3001/persons/${id}`)
+    .delete(`${baseUrl}/${id}`)
     .then(response => response.data);
-
 
 export default { getAll, create, update, deletePerson };
